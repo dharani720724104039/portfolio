@@ -1,10 +1,8 @@
 (() => {
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Resume placeholder configuration:
-  // Place your PDF at public/assets/Dharani_S_Resume.pdf and set `available: true`.
   const RESUME_CONFIG = {
-    available: false,
+    available: true,
     url: "/assets/Dharani_S_Resume.pdf",
     fileName: "Dharani_S_Resume.pdf"
   };
@@ -222,29 +220,28 @@
     }
   });
 
-  // Resume download handler
+  // Resume download & view status feedback
   const resumeStatus = document.getElementById("resumeStatus");
   document.querySelectorAll("[data-resume-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (event) => {
       if (RESUME_CONFIG.available) {
-        const link = document.createElement("a");
-        link.href = RESUME_CONFIG.url;
-        link.download = RESUME_CONFIG.fileName;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        if (btn.tagName !== "A") {
+          const link = document.createElement("a");
+          link.href = RESUME_CONFIG.url;
+          link.download = RESUME_CONFIG.fileName;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        }
         if (resumeStatus) {
           resumeStatus.textContent = "Downloading resume PDF…";
         }
         return;
       }
 
+      event.preventDefault();
       if (resumeStatus) {
-        resumeStatus.textContent = "Resume PDF is not uploaded yet. Please email dharu252007@gmail.com to request a copy.";
-      }
-      const contactSection = document.getElementById("contact");
-      if (contactSection && !btn.closest("#contact")) {
-        contactSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        resumeStatus.textContent = "Resume PDF is currently unavailable. Please email dharu252007@gmail.com.";
       }
     });
   });
@@ -253,15 +250,50 @@
   const form = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
   const submitBtn = document.getElementById("submitBtn");
+  let isSubmitting = false;
 
   if (form && formStatus) {
+    const submitLabel = submitBtn ? submitBtn.querySelector("span") : null;
+    const defaultBtnText = submitLabel ? submitLabel.textContent : "Send Message";
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
+
+      const raw = Object.fromEntries(new FormData(form).entries());
+      const payload = {
+        name: String(raw.name || "").trim(),
+        email: String(raw.email || "").trim(),
+        subject: String(raw.subject || "").trim(),
+        message: String(raw.message || "").trim()
+      };
+
       formStatus.classList.remove("is-error");
+      if (payload.name.length < 2 || payload.name.length > 80) {
+        formStatus.classList.add("is-error");
+        formStatus.textContent = "Name must be 2–80 characters.";
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || payload.email.length > 254) {
+        formStatus.classList.add("is-error");
+        formStatus.textContent = "Enter a valid email address.";
+        return;
+      }
+      if (payload.subject.length < 3 || payload.subject.length > 120) {
+        formStatus.classList.add("is-error");
+        formStatus.textContent = "Subject must be 3–120 characters.";
+        return;
+      }
+      if (payload.message.length < 10 || payload.message.length > 3000) {
+        formStatus.classList.add("is-error");
+        formStatus.textContent = "Message must be 10–3000 characters.";
+        return;
+      }
+
+      isSubmitting = true;
       formStatus.textContent = "Sending your message…";
       if (submitBtn) submitBtn.disabled = true;
-
-      const payload = Object.fromEntries(new FormData(form).entries());
+      if (submitLabel) submitLabel.textContent = "Sending…";
 
       try {
         const response = await fetch("/api/contact", {
@@ -269,7 +301,11 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        const result = await response.json();
+        const contentType = response.headers.get("content-type") || "";
+        const result = contentType.includes("application/json")
+          ? await response.json()
+          : { message: "Server returned an unexpected response." };
+
         if (!response.ok) {
           const firstError = result.errors ? Object.values(result.errors)[0] : result.message;
           throw new Error(firstError || "Unable to send your message.");
@@ -278,9 +314,12 @@
         form.reset();
       } catch (error) {
         formStatus.classList.add("is-error");
-        formStatus.textContent = `${error.message} You can also email dharu252007@gmail.com directly.`;
+        const msg = error && error.message ? error.message : "Network error.";
+        formStatus.textContent = `${msg} You can also email dharu252007@gmail.com directly.`;
       } finally {
+        isSubmitting = false;
         if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = defaultBtnText;
       }
     });
   }

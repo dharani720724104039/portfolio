@@ -1,22 +1,31 @@
 require("dotenv").config();
 const app = require("./src/app");
-const { pool } = require("./src/db");
+const { pool, getDbDiagnostics } = require("./src/db");
 
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT || 3000);
+const HOST = "0.0.0.0";
 
 async function start() {
-  try {
-    // Verify DB connectivity at startup when credentials are configured.
-    if (process.env.DB_HOST) {
+  const diag = getDbDiagnostics();
+  console.log(
+    `DB config: host=${diag.host} port=${diag.port} db=${diag.database} ssl=${diag.sslEnabled}`
+  );
+
+  // Start the HTTP server first so Render health checks and static pages stay responsive
+  // even if the database experiences a transient cold-start delay.
+  app.listen(PORT, HOST, () => {
+    console.log(`Portfolio running at http://${HOST}:${PORT}`);
+  });
+
+  if (process.env.DB_HOST) {
+    try {
       await pool.query("SELECT 1");
       console.log("MySQL connection verified.");
-    } else {
-      console.log("DB credentials not configured yet. API will return a clear database error.");
+    } catch (error) {
+      console.error("Initial MySQL check failed (will retry on demand):", error.message);
     }
-    app.listen(PORT, () => console.log(`Portfolio running at http://localhost:${PORT}`));
-  } catch (error) {
-    console.error("Could not connect to MySQL:", error.message);
-    process.exit(1);
+  } else {
+    console.log("DB credentials not configured yet. API will return a clear database error.");
   }
 }
 

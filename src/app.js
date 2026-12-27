@@ -11,7 +11,7 @@ const MySQLStore = require("express-mysql-session")(session);
 const app = express();
 const prod = process.env.NODE_ENV === "production";
 if (prod && !process.env.SESSION_SECRET) throw new Error("SESSION_SECRET is required.");
-if (prod) app.set("trust proxy", Number(process.env.TRUST_PROXY || 1));
+if (prod || process.env.RENDER) app.set("trust proxy", Number(process.env.TRUST_PROXY || 1));
 
 app.disable("x-powered-by");
 app.use(helmet({
