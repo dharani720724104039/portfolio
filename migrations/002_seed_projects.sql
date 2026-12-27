@@ -1,0 +1,5 @@
+INSERT INTO projects (title,description,tags,github_url,live_url,featured,published) VALUES
+('Student Task Manager','A browser-based task manager for assignments and exams, with priorities, due dates, search, filters and progress tracking.','HTML, CSS, JavaScript, LocalStorage','https://github.com/dharani720724104039/student-task-manager','https://deluxe-lollipop-f9c009.netlify.app/',FALSE,TRUE),
+('FakeURL','A malicious URL awareness project with five modules and a risk-scoring approach. A learning project that cannot detect every malicious URL.','URL Analysis, Risk Scoring',NULL,NULL,FALSE,TRUE),
+('AI Perishable Stock Rescue','Estimates perishable stock risk using Ordinary Least Squares regression, moving averages and a dynamic risk score.','Python, OLS Regression, Moving Averages',NULL,NULL,FALSE,TRUE),
+('PeerTutor','In progress: a tutoring platform connecting learners with student tutors. The backend includes registration, login and class booking.','Java, Spring Boot, MySQL, REST API',NULL,NULL,TRUE,TRUE);

@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dharani S. — Computer Science Engineering Student & Aspiring Software Developer. Developer Portfolio featuring NoteNest, Student Task Manager, URL Sentry AI, and verified certifications.">
+  <meta name="theme-color" content="#03040b">
+  <title>Dharani S. | Software Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Deep-space Milky Way backdrop & subtle twinkling starfield -->
+  <div class="galaxy-backdrop" aria-hidden="true"></div>
+  <canvas id="galaxyCanvas" class="galaxy-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-layer" aria-hidden="true">
+    <div class="nebula nebula-indigo"></div>
+    <div class="nebula nebula-blue"></div>
+  </div>
+  <div class="css-starfield" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphism Navigation (6 Sections Only) -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Dharani S. Home">
+        <span class="brand-orb" aria-hidden="true"></span>
+        <span>Dharani<span>.</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#about" data-nav="about">About Me</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#skills" data-nav="skills">Skills &amp; Tools</a>
+        <a href="#experience" data-nav="experience">Experience &amp; Education</a>
+        <a href="#contact" data-nav="contact" class="nav-cta">Contact &amp; Resume</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero -->
+    <section class="hero-band" id="home">
+      <div class="hero-galaxy-overlay" aria-hidden="true"></div>
+      <div class="hero wrap">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            SOFTWARE DEVELOPER PORTFOLIO
+          </p>
+          <h1 class="hero-name">Dharani <span>S.</span></h1>
+          <p class="hero-role">Computer Science Engineering Student <span class="role-sep" aria-hidden="true">|</span> Aspiring Software Developer</p>
+          <p class="hero-intro">I build practical digital solutions through code, creativity and continuous learning.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span>Explore Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+            </a>
+            <button class="btn btn-secondary" type="button" data-resume-btn>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Resume</span>
+            </button>
+            <a class="btn btn-ghost" href="#contact">Contact Me</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="planet-aura"></div>
+          <canvas id="planetCanvas" class="planet-canvas"></canvas>
+          <div class="planet-fallback">
+            <div class="planet-sphere"></div>
+            <div class="planet-ring ring-one"></div>
+            <div class="planet-ring ring-two"></div>
+          </div>
+          <div class="orbit-badge badge-top">
+            <span class="badge-dot blue"></span>
+            <div>
+              <strong>Full-Stack &amp; Backend</strong>
+              <small>Java · Spring Boot · MySQL</small>
+            </div>
+          </div>
+          <div class="orbit-badge badge-bottom">
+            <span class="badge-dot lavender"></span>
+            <div>
+              <strong>B.E. CSE · 3rd Year</strong>
+              <small>CGPA 9.0 / 10</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: About Me -->
+    <section class="section-band band-alt" id="about">
+      <div class="section wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 / PROFILE</p>
+          <h2>About <span>Me</span></h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="glass-card about-story reveal">
+            <p class="about-lead">I'm Dharani S., a third-year B.E. Computer Science and Engineering student at Hindusthan College of Engineering and Technology, Coimbatore.</p>
+            <p>I'm passionate about software development, backend technologies and building useful applications. I enjoy learning new technologies, solving programming problems and turning ideas into working projects.</p>
+            <p>My goal is to continuously improve my technical skills and grow as a software developer.</p>
+          </div>
+
+          <div class="about-stats reveal">
+            <article class="glass-card stat-card">
+              <span class="stat-label">Degree</span>
+              <h3>B.E. Computer Science and Engineering</h3>
+            </article>
+            <article class="glass-card stat-card">
+              <span class="stat-label">College</span>
+              <h3>Hindusthan College of Engineering and Technology</h3>
+            </article>
+            <div class="stat-pair">
+              <article class="glass-card stat-card">
+                <span class="stat-label">CGPA</span>
+                <strong class="stat-value">9.0 <span>/ 10</span></strong>
+              </article>
+              <article class="glass-card stat-card">
+                <span class="stat-label">Current Year</span>
+                <strong class="stat-value">3rd <span>Year</span></strong>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Projects -->
+    <section class="section-band" id="projects">
+      <div class="section wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">02 / FEATURED WORK</p>
+          <h2>Featured <span>Projects</span></h2>
+          <p class="section-sub">Real-world applications built with backend engineering, web fundamentals, and security-focused design.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: NoteNest -->
+          <article class="glass-card project-card tilt-card reveal">
+            <div class="project-visual visual-notenest">
+              <div class="visual-glow"></div>
+              <span class="project-badge">01 · BACKEND &amp; WEB</span>
+              <div class="cosmic-mock">
+                <div class="mock-bar"><span></span><span></span><span></span></div>
+                <div class="mock-heading">NoteNest</div>
+                <div class="mock-rows">
+                  <div class="mock-row"><i></i><span>Academic Notes Hub</span></div>
+                  <div class="mock-row"><i></i><span>REST API · MySQL</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>NoteNest</h3>
+              <p class="project-desc">A Smart Notes Exchange Platform that allows students to upload, discover and access academic notes in an organized environment.</p>
+              <div class="tech-tags" aria-label="Technologies used">
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>MySQL</span>
+                <span>REST API</span>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-primary btn-sm" href="https://notenest-faet.onrender.com" target="_blank" rel="noopener noreferrer">
+                  <span>Live Demo</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Student Task Manager -->
+          <article class="glass-card project-card tilt-card reveal">
+            <div class="project-visual visual-task">
+              <div class="visual-glow"></div>
+              <span class="project-badge">02 · PRODUCTIVITY</span>
+              <div class="cosmic-mock">
+                <div class="mock-bar"><span></span><span></span><span></span></div>
+                <div class="mock-heading">Task Manager</div>
+                <div class="mock-rows">
+                  <div class="mock-row"><i></i><span>Deadlines &amp; Priorities</span></div>
+                  <div class="mock-row"><i></i><span>Progress Tracking</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>Student Task Manager</h3>
+              <p class="project-desc">A student productivity application to manage assignments, tasks, deadlines, priorities and progress efficiently.</p>
+              <div class="tech-tags" aria-label="Technologies used">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>LocalStorage</span>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-primary btn-sm" href="https://deluxe-lollipop-f9c009.netlify.app/" target="_blank" rel="noopener noreferrer">
+                  <span>Live Demo</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                </a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/dharani720724104039/student-task-manager" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: URL Sentry AI - FakeURL -->
+          <article class="glass-card project-card tilt-card reveal">
+            <div class="project-visual visual-sentry">
+              <div class="visual-glow"></div>
+              <span class="project-badge">03 · URL ANALYSIS</span>
+              <div class="cosmic-mock">
+                <div class="mock-bar"><span></span><span></span><span></span></div>
+                <div class="mock-heading">URL Sentry AI</div>
+                <div class="mock-rows">
+                  <div class="mock-row"><i></i><span>DNS &amp; SSL Inspection</span></div>
+                  <div class="mock-row"><i></i><span>Lexical Risk Scoring</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>URL Sentry AI – FakeURL</h3>
+              <p class="project-desc">A multi-layer URL analysis platform designed to identify suspicious, fake and invalid URLs using lexical analysis, DNS checks, SSL inspection and risk scoring.</p>
+              <div class="tech-tags" aria-label="Technologies used">
+                <span>PHP</span>
+                <span>SQLite</span>
+                <span>JavaScript</span>
+                <span>HTML</span>
+                <span>CSS</span>
+              </div>
+              <div class="project-links">
+                <a class="btn btn-primary btn-sm" href="https://urlsentryai.freehosting.dev/FakeUrl/" target="_blank" rel="noopener noreferrer">
+                  <span>Live Demo</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Skills and Tools -->
+    <section class="section-band band-alt" id="skills">
+      <div class="section wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">03 / CAPABILITIES</p>
+          <h2>Skills &amp; <span>Tools</span></h2>
+          <p class="section-sub">Technologies, languages, and developer tools I use to build and ship software.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Programming</h3>
+            <ul class="skill-pills">
+              <li>Java</li>
+              <li>Python</li>
+              <li>C</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Frontend</h3>
+            <ul class="skill-pills">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+            </div>
+            <h3>Backend</h3>
+            <ul class="skill-pills">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>PHP</li>
+              <li>Node.js basics</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3>Database</h3>
+            <ul class="skill-pills">
+              <li>MySQL</li>
+              <li>SQLite</li>
+            </ul>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Tools</h3>
+            <ul class="skill-pills">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>VS Code</li>
+              <li>Postman</li>
+              <li>XAMPP</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Experience & Education (+ Certifications & Achievements Subsection) -->
+    <section class="section-band" id="experience">
+      <div class="section wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">04 / JOURNEY &amp; CREDENTIALS</p>
+          <h2>Experience &amp; <span>Education</span></h2>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="timeline-column reveal">
+            <h3 class="timeline-heading">Education</h3>
+            <div class="cosmic-timeline">
+              <article class="timeline-item">
+                <div class="timeline-node" aria-hidden="true"></div>
+                <div class="glass-card timeline-card">
+                  <span class="timeline-tag">2024 — 2028 · 3RD YEAR</span>
+                  <h4>B.E. Computer Science and Engineering</h4>
+                  <p class="timeline-org">Hindusthan College of Engineering and Technology, Coimbatore</p>
+                  <p class="timeline-detail">CGPA: 9.0 / 10 · Currently studying in 3rd year.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="timeline-column reveal">
+            <h3 class="timeline-heading">Experience</h3>
+            <div class="cosmic-timeline">
+              <article class="timeline-item">
+                <div class="timeline-node" aria-hidden="true"></div>
+                <div class="glass-card timeline-card">
+                  <span class="timeline-tag">INTERNSHIP · 1 JUNE 2026 – 15 JULY 2026</span>
+                  <h4>Java Technologies Intern</h4>
+                  <p class="timeline-org">DITS Company India Pvt. Ltd.</p>
+                  <p class="timeline-detail">Completed internship in Java Technologies, demonstrating technical skills and commitment throughout the duration.</p>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-node" aria-hidden="true"></div>
+                <div class="glass-card timeline-card">
+                  <span class="timeline-tag">INTERNSHIP</span>
+                  <h4>AI in DevOps Intern</h4>
+                  <p class="timeline-org">MC Technologies and Solution</p>
+                  <p class="timeline-detail">Explored applications of Artificial Intelligence in DevOps workflows.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subsection: Certifications & Achievements -->
+        <div class="cert-subsection" id="certifications">
+          <div class="subsection-head reveal">
+            <p class="eyebrow">VERIFIED CREDENTIALS</p>
+            <h3>Certifications &amp; <span>Achievements</span></h3>
+            <p class="section-sub">Original certificates from NPTEL, Google, DITS Company India Pvt. Ltd., ISRO / MyGov, GUVI, Simplilearn, and SIFS India. Click Preview Certificate to inspect full resolution.</p>
+          </div>
+
+          <div class="cert-grid">
+            <!-- 1. NPTEL Programming In Java -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/nptel-programming-in-java.jpg" alt="NPTEL Elite Certificate in Programming In Java awarded to DHARANI S" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">NPTEL · IIT Kharagpur</span>
+                <h4>Programming In Java (Elite · 90%)</h4>
+                <p class="cert-meta">Recipient: DHARANI S</p>
+                <p class="cert-date">Jul–Oct 2025 (12 week course)</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/nptel-programming-in-java.jpg"
+                    data-cert-title="Programming In Java (Elite · 90%)"
+                    data-cert-org="NPTEL · IIT Kharagpur"
+                    data-cert-date="Jul–Oct 2025 (12 week course) · Recipient: DHARANI S"
+                    data-cert-file="NPTEL_Programming_In_Java_Dharani_S.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/nptel-programming-in-java.jpg" download="NPTEL_Programming_In_Java_Dharani_S.jpg" aria-label="Download Programming In Java certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. NPTEL Cloud Computing -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/nptel-cloud-computing.jpg" alt="NPTEL Elite Topper 2% Certificate in Cloud Computing awarded to DHARANI S" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">NPTEL · IIT Kharagpur</span>
+                <h4>Cloud Computing (Elite · Topper 2% · 90%)</h4>
+                <p class="cert-meta">Recipient: DHARANI S</p>
+                <p class="cert-date">Jan–Apr 2026 (12 week course)</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/nptel-cloud-computing.jpg"
+                    data-cert-title="Cloud Computing (Elite · Topper 2% · 90%)"
+                    data-cert-org="NPTEL · IIT Kharagpur"
+                    data-cert-date="Jan–Apr 2026 (12 week course) · Recipient: DHARANI S"
+                    data-cert-file="NPTEL_Cloud_Computing_Dharani_S.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/nptel-cloud-computing.jpg" download="NPTEL_Cloud_Computing_Dharani_S.jpg" aria-label="Download Cloud Computing certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. DITS Java Technologies Internship -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/java-technologies-internship-dits.jpg" alt="Certificate of Internship in Java Technologies from DITS Company India Pvt. Ltd. awarded to Dharani" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">DITS Company India Pvt. Ltd.</span>
+                <h4>Java Technologies Internship</h4>
+                <p class="cert-meta">Recipient: Dharani · Duration: 1 June 2026 to 15 July 2026</p>
+                <p class="cert-date">Issue Date: 24 July 2026</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/java-technologies-internship-dits.jpg"
+                    data-cert-title="Java Technologies Internship"
+                    data-cert-org="DITS Company India Pvt. Ltd."
+                    data-cert-date="Issue Date: 24 July 2026 · Duration: 1 June 2026 to 15 July 2026"
+                    data-cert-file="Java_Technologies_Internship_DITS_Dharani.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/java-technologies-internship-dits.jpg" download="Java_Technologies_Internship_DITS_Dharani.jpg" aria-label="Download Java Technologies Internship certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Top Game Creator -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/top-game-creator-google.jpg" alt="Top Game Creator Game On Imagine the Impossible Certificate awarded to DHARANI" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">Google Student Ambassador Program</span>
+                <h4>Top Game Creator – Game On: Imagine the Impossible</h4>
+                <p class="cert-meta">Recipient: DHARANI</p>
+                <p class="cert-date">Date: 24/11/2026</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/top-game-creator-google.jpg"
+                    data-cert-title="Top Game Creator – Game On: Imagine the Impossible"
+                    data-cert-org="Google Student Ambassador Program"
+                    data-cert-date="24/11/2026 · Recipient: DHARANI"
+                    data-cert-file="Top_Game_Creator_Google_Dharani.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/top-game-creator-google.jpg" download="Top_Game_Creator_Google_Dharani.jpg" aria-label="Download Top Game Creator certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Gemini Academy -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/gemini-academy-higher-education.jpg" alt="Gemini Academy Certificate for Transforming Higher Education with Google Gemini awarded to DHARANI S" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">Gemini Academy · Google &amp; STTAR</span>
+                <h4>Transforming Higher Education with Google Gemini</h4>
+                <p class="cert-meta">Recipient: DHARANI S</p>
+                <p class="cert-date">Date: 17 December, 2025</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/gemini-academy-higher-education.jpg"
+                    data-cert-title="Transforming Higher Education with Google Gemini"
+                    data-cert-org="Gemini Academy · Google & STTAR"
+                    data-cert-date="17 December, 2025 · Recipient: DHARANI S"
+                    data-cert-file="Gemini_Academy_Higher_Education_Dharani_S.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/gemini-academy-higher-education.jpg" download="Gemini_Academy_Higher_Education_Dharani_S.jpg" aria-label="Download Gemini Academy certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Gemini for Bharat Challenge -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/gemini-for-bharat-challenge.jpg" alt="Gemini for Bharat Challenge Certificate of Participation by Sattva Human awarded to Dharani S" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">Sattva Human · Google for Education</span>
+                <h4>Gemini for Bharat Challenge</h4>
+                <p class="cert-meta">Recipient: Dharani S</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/gemini-for-bharat-challenge.jpg"
+                    data-cert-title="Gemini for Bharat Challenge"
+                    data-cert-org="Sattva Human · Google for Education"
+                    data-cert-date="Recipient: Dharani S"
+                    data-cert-file="Gemini_for_Bharat_Challenge_Sattva_Dharani_S.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/gemini-for-bharat-challenge.jpg" download="Gemini_for_Bharat_Challenge_Sattva_Dharani_S.jpg" aria-label="Download Gemini for Bharat Challenge certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. Generative AI in Tamil -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/generative-ai-in-tamil-guvi.jpg" alt="GUVI HCL Certificate of Completion for Generative AI in Tamil awarded to DHARANI S" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">GUVI · HCL (Google for Education Partner)</span>
+                <h4>Generative AI in Tamil</h4>
+                <p class="cert-meta">Recipient: DHARANI S</p>
+                <p class="cert-date">Issued: June 8 2026</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/generative-ai-in-tamil-guvi.jpg"
+                    data-cert-title="Generative AI in Tamil"
+                    data-cert-org="GUVI · HCL (Google for Education Partner)"
+                    data-cert-date="June 8 2026 · Recipient: DHARANI S"
+                    data-cert-file="Generative_AI_in_Tamil_GUVI_Dharani_S.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/generative-ai-in-tamil-guvi.jpg" download="Generative_AI_in_Tamil_GUVI_Dharani_S.jpg" aria-label="Download Generative AI in Tamil certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8. National-Space Day Quiz 2026 -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/national-space-day-quiz-2026-isro.jpg" alt="ISRO and MyGov National-Space Day Quiz 2026 Certificate of Participation awarded to Dharani Saravanan" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">ISRO / MyGov</span>
+                <h4>National-Space Day Quiz 2026</h4>
+                <p class="cert-meta">Recipient: Dharani Saravanan</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/national-space-day-quiz-2026-isro.jpg"
+                    data-cert-title="National-Space Day Quiz 2026"
+                    data-cert-org="ISRO / MyGov"
+                    data-cert-date="Recipient: Dharani Saravanan"
+                    data-cert-file="National_Space_Day_Quiz_2026_ISRO_Dharani.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/national-space-day-quiz-2026-isro.jpg" download="National_Space_Day_Quiz_2026_ISRO_Dharani.jpg" aria-label="Download National-Space Day Quiz 2026 certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. Cyber Forensic Investigation -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/cyber-forensic-investigation-sifs.jpg" alt="Sherlock Institute of Forensic Science Learn Forensic Certificate for Cyber Forensic Investigation awarded to Dharani" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">Sherlock Institute of Forensic Science (Learn Forensic)</span>
+                <h4>Cyber Forensic Investigation</h4>
+                <p class="cert-meta">Recipient: Dharani</p>
+                <p class="cert-date">Date: 24/02/2025</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/cyber-forensic-investigation-sifs.jpg"
+                    data-cert-title="Cyber Forensic Investigation"
+                    data-cert-org="Sherlock Institute of Forensic Science (Learn Forensic)"
+                    data-cert-date="24/02/2025 · Recipient: Dharani"
+                    data-cert-file="Cyber_Forensic_Investigation_SIFS_Dharani.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/cyber-forensic-investigation-sifs.jpg" download="Cyber_Forensic_Investigation_SIFS_Dharani.jpg" aria-label="Download Cyber Forensic Investigation certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10. Introduction to IoT -->
+            <article class="glass-card cert-card reveal">
+              <div class="cert-thumb-wrap">
+                <img class="cert-thumb" src="/assets/certificates/introduction-to-iot-simplilearn.jpg" alt="Simplilearn SkillUp Certificate of Completion for Introduction to IoT awarded to DHARANI S" loading="lazy">
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer">Simplilearn SkillUp</span>
+                <h4>Introduction to IoT</h4>
+                <p class="cert-meta">Recipient: DHARANI S</p>
+                <p class="cert-date">Date: 8th May 2025</p>
+                <div class="cert-actions">
+                  <button class="btn btn-primary btn-sm" type="button"
+                    data-cert-preview
+                    data-cert-src="/assets/certificates/introduction-to-iot-simplilearn.jpg"
+                    data-cert-title="Introduction to IoT"
+                    data-cert-org="Simplilearn SkillUp"
+                    data-cert-date="8th May 2025 · Recipient: DHARANI S"
+                    data-cert-file="Introduction_to_IoT_Simplilearn_Dharani_S.jpg">
+                    Preview Certificate
+                  </button>
+                  <a class="btn btn-ghost btn-sm" href="/assets/certificates/introduction-to-iot-simplilearn.jpg" download="Introduction_to_IoT_Simplilearn_Dharani_S.jpg" aria-label="Download Introduction to IoT certificate">
+                    Download
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Contact & Resume -->
+    <section class="section-band band-alt" id="contact">
+      <div class="section wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">05 / CONNECT</p>
+          <h2>Contact &amp; <span>Resume</span></h2>
+          <p class="section-sub">Open to internship opportunities, project collaborations, and software development roles.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info reveal">
+            <h3>Let's build something impactful</h3>
+            <p class="contact-desc">Feel free to reach out directly via email, connect on LinkedIn or GitHub, or send a message using the form.</p>
+
+            <div class="contact-email-box">
+              <span class="stat-label">Direct Email</span>
+              <a class="email-link" href="mailto:dharu252007@gmail.com">dharu252007@gmail.com</a>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:dharu252007@gmail.com">
+                <span>Email Me</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </a>
+              <button class="btn btn-secondary" type="button" data-resume-btn>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Download Resume</span>
+              </button>
+            </div>
+
+            <p class="resume-status" id="resumeStatus" role="status" aria-live="polite"></p>
+
+            <div class="social-links">
+              <a class="social-pill" href="https://linkedin.com/in/dharani-s-59a98a409" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+              </a>
+              <a class="social-pill" href="https://github.com/dharani720724104039" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <form class="glass-card contact-form reveal" id="contactForm" novalidate>
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" maxlength="80" required placeholder="Your name">
+            </div>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" maxlength="254" required placeholder="you@example.com">
+            </div>
+            <div class="form-field">
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" maxlength="120" required placeholder="What would you like to discuss?">
+            </div>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" maxlength="3000" required placeholder="Write your message..."></textarea>
+            </div>
+            <button class="btn btn-primary submit-btn" type="submit" id="submitBtn">
+              <span>Send Message</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home">Dharani<span>.</span></a>
+      <p class="footer-note">Built with Node.js, Express &amp; MySQL.</p>
+      <a class="back-top" href="#home">Back to top ↑</a>
+      <small class="copyright">© <span id="year"></span> Dharani S. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Certificate Preview Modal -->
+  <div class="cert-modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden>
+    <div class="cert-modal-backdrop" data-cert-close></div>
+    <div class="cert-modal-dialog">
+      <div class="cert-modal-header">
+        <div class="cert-modal-info">
+          <span class="cert-modal-org" id="certModalOrg"></span>
+          <h3 id="certModalTitle"></h3>
+          <p class="cert-modal-date" id="certModalDate"></p>
+        </div>
+        <div class="cert-modal-controls" role="toolbar" aria-label="Certificate preview controls">
+          <button type="button" class="modal-btn" id="certZoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+          <span class="zoom-level" id="certZoomLevel" aria-live="polite">100%</span>
+          <button type="button" class="modal-btn" id="certZoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+          <button type="button" class="modal-btn" id="certZoomReset" aria-label="Reset zoom" title="Reset zoom">Reset</button>
+          <a class="modal-btn modal-btn-primary" id="certDownload" href="#" download aria-label="Download certificate">Download</a>
+          <button type="button" class="modal-btn modal-btn-close" id="certClose" aria-label="Close certificate preview" title="Close (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="cert-modal-viewport" id="certViewport">
+        <img class="cert-modal-img" id="certModalImg" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script src="/galaxy.js" defer></script>
+  <script src="/script.js" defer></script>
+</body>
+</html>
